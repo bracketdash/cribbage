@@ -86,11 +86,6 @@
   margin-top: var(--ps-space-4);
 }
 
-.hint {
-  margin: var(--ps-space-3) 0;
-  text-align: center;
-}
-
 /* The deck to pick from: two rows a suit, so each card is wide enough for a thumb. */
 .deck {
   display: grid;
@@ -124,13 +119,6 @@
 .card:focus-visible {
   outline: 3px solid var(--ps-accent);
   outline-offset: 2px;
-}
-
-.tools {
-  display: flex;
-  gap: var(--ps-space-2);
-  justify-content: center;
-  margin-top: var(--ps-space-4);
 }
 
 /* ---------- what to throw ---------- */

@@ -227,15 +227,10 @@ function nextInDeck(card, step) {
   return null;
 }
 
-/** Arrow keys move around the deck: each suit is a row of seven and a row of six. */
-deckEl.addEventListener("keydown", (e) => {
-  const card = [...deckEl.children].indexOf(e.target);
-  if (card < 0) return;
-  const cell = (c) => C.suitOf(c) * 14 + C.rankOf(c), at = (k) => Math.floor(k / 14) * 13 + (k % 14);
-  const to = Playset.grid.arrow(cell(card), e.key, 8, 7, { skip: (k) => k % 14 === 13 || deckEl.children[at(k)].disabled });
-  if (to < 0) return;
-  e.preventDefault();
-  deckEl.children[at(to)].focus();
+// Arrow keys move around the deck: each suit is a row of seven and a row of six, with a gap at the end.
+Playset.grid.keys(deckEl, {
+  cells: () => Array.from({ length: 56 }, (_, k) => (k % 14 === 13 ? null : deckEl.children[Math.floor(k / 14) * 13 + (k % 14)])),
+  cols: 8,
 });
 
 resultsEl.addEventListener("click", (e) => {
