@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cribbage Helper</title>
+    <meta name="description" content="Enter your cribbage cards and see which to throw to the crib, with the average score for every choice. It counts hands too." />
+    <link rel="icon" href="https://bracketdash.github.io/hatchlings/images/egg.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/playset@1/playset.css" />
+    <link rel="stylesheet" href="https://bracketdash.github.io/hatchlings/plugs.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>try { document.documentElement.dataset.psTheme = localStorage.getItem("ps-theme") || "auto"; } catch (e) { document.documentElement.dataset.psTheme = "auto"; }</script>
+    <meta name="theme-color" content="#28343f" />
+  </head>
+  <body>
+    <main class="ps-app">
+      <header class="ps-header">
+        <a class="ps-home egg" href="https://bracketdash.github.io/hatchlings/" aria-label="All Hatchlings" title="All Hatchlings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1.8c4.4 0 7.8 6.3 7.8 11.6a7.8 7.8 0 0 1-15.6 0C4.2 8.1 7.6 1.8 12 1.8z" /><path d="M4.4 11.8l3.4 2.7 2.7-3.3 3 3.3 2.7-3.3 3.4 2.6" /></svg>
+        </a>
+        <h1>Cribbage Helper</h1>
+        <div class="ps-header__tools">
+          <ps-help>
+            <h2>How it works</h2>
+            <p>In cribbage you throw some of the cards you're dealt into the <b>crib</b>, an extra hand that scores for the dealer. Then a card is cut from the deck, and it counts as part of every hand.</p>
+            <h3>What to throw</h3>
+            <p>Say how many are playing and whose crib it is, then tap the cards you were dealt. You'll see the best cards to throw, and every other choice in order.</p>
+            <ul>
+              <li><b>Hand</b> is what the cards you keep score on average, over every card that could be cut.</li>
+              <li><b>Crib</b> is what the crib scores on average with your cards in it. It's added when the crib is yours, and taken away when it's theirs.</li>
+              <li><b>Total</b> is the two together. The biggest total is the best throw.</li>
+            </ul>
+            <h3>What counts</h3>
+            <ul>
+              <li><b>Fifteens:</b> 2 points for every set of cards that adds up to 15. Face cards are 10 and an ace is 1.</li>
+              <li><b>Pairs:</b> 2 points for a pair, 6 for three of a kind, 12 for four.</li>
+              <li><b>Runs:</b> 1 point a card for three or more in a row. The suits don't matter.</li>
+              <li><b>Flush:</b> 4 points if your four cards are one suit, or 5 if the cut is too. In the crib, only all five count.</li>
+              <li><b>Nobs:</b> 1 point for the jack of the suit that was cut.</li>
+            </ul>
+            <h3>What it leaves out</h3>
+            <p>The points you make while playing the cards out, called pegging, aren't counted. Near the end of a game, when you only need a few points, a safe hand can be better than the best average.</p>
+          </ps-help>
+          <ps-theme-toggle></ps-theme-toggle>
+        </div>
+      </header>
+      <div class="ps-container ps-panes">
+        <div class="ps-pane">
+          <div class="ps-segmented ps-segmented--block" id="mode" role="group" aria-label="What to work out">
+            <button type="button" data-mode="throw">What to throw</button>
+            <button type="button" data-mode="count">Count a hand</button>
+          </div>
+          <div class="setup" id="setup">
+            <div>
+              <h2 class="ps-label" id="players-label">Players</h2>
+              <div class="ps-segmented ps-segmented--block" id="players" role="group" aria-labelledby="players-label">
+                <button type="button" data-players="2">2</button>
+                <button type="button" data-players="3">3</button>
+                <button type="button" data-players="4">4</button>
+              </div>
+            </div>
+            <div>
+              <h2 class="ps-label" id="crib-label">Whose crib?</h2>
+              <div class="ps-segmented ps-segmented--block" id="crib" role="group" aria-labelledby="crib-label">
+                <button type="button" data-mine="1"></button>
+                <button type="button" data-mine="">Theirs</button>
+              </div>
+            </div>
+          </div>
+          <h2 class="ps-label" id="hand-label"></h2>
+          <div class="hand" id="hand" role="group" aria-labelledby="hand-label"></div>
+          <label class="ps-check is-crib" id="is-crib"><input type="checkbox" /> This is the crib</label>
+          <p class="hint ps-hint" id="hint" aria-live="polite"></p>
+          <div class="deck" id="deck" role="group" aria-label="Pick a card"></div>
+          <div class="tools">
+            <button type="button" id="random">Random hand</button>
+            <button type="button" id="clear">Clear</button>
+          </div>
+        </div>
+        <div class="ps-pane" id="results"></div>
+      </div>
+      <div class="ps-container app-foot">
+        <section class="built-with" aria-labelledby="built-with">
+          <h2 id="built-with">Built with</h2>
+          <div class="plugs">
+            <a class="plug" href="https://bracketdash.github.io/playset/">
+              <img src="https://bracketdash.github.io/hatchlings/images/playset.svg" alt="" width="56" height="56" loading="lazy" />
+              <span><b>Playset</b> The UI kit this helper wears: phone-first controls, light and dark, and a help window, from one stylesheet.</span>
+            </a>
+          </div>
+        </section>
+        <footer class="ps-footer">
+          <p>This is open source. <a href="https://github.com/bracketdash/cribbage">See it on GitHub</a></p>
+        </footer>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/playset.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/playset@1/plugins/utils/playset-utils.js"></script>
+    <script src="cribbage.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

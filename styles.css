@@ -1,0 +1,255 @@
+/* Cribbage Helper: only what's particular to this app.
+   The frame, controls and panels come from Playset (playset.css). */
+
+.setup {
+  display: grid;
+  gap: var(--ps-space-4);
+  grid-template-columns: 1fr 1fr;
+  margin-top: var(--ps-space-5);
+}
+
+.setup[hidden],
+.is-crib[hidden] { display: none; }
+
+/* ---------- cards ---------- */
+
+/* Cards stay white in the dark theme, like real ones. */
+.card {
+  --card-ink: #20262c;
+  align-items: center;
+  background: #fdfcf9;
+  border: 1px solid #b9bfc6;
+  border-radius: 6px;
+  color: var(--card-ink);
+  display: inline-flex;
+  font-weight: 700;
+  justify-content: center;
+  line-height: 1;
+}
+
+.card.red { --card-ink: #b3261e; }
+
+/* The cards in hand */
+.hand {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  padding-top: 10px; /* room for the lifted ones */
+}
+
+.hand .card,
+.hand .slot {
+  flex: 1 1 0;
+  flex-direction: column;
+  font-size: 20px;
+  gap: 4px;
+  height: 68px;
+  max-width: 52px;
+  min-width: 0;
+  padding: 0;
+  position: relative;
+}
+
+.hand .suit { font-size: 22px; }
+
+.hand .slot {
+  border: 2px dashed var(--ps-line-strong);
+  border-radius: 6px;
+}
+
+.hand .slot.is-next { border-color: var(--ps-accent); }
+
+.hand .cut { margin-left: 14px; }
+
+.hand .cut::before {
+  color: var(--ps-muted);
+  content: "Cut";
+  font-size: 11px;
+  font-weight: var(--ps-weight-medium);
+  left: 0;
+  position: absolute;
+  right: 0;
+  text-align: center;
+  top: -17px;
+}
+
+.hand .card { transition: transform var(--ps-ease); }
+
+.hand .card.is-thrown {
+  box-shadow: 0 0 0 3px var(--ps-accent);
+  transform: translateY(-9px);
+}
+
+.is-crib {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--ps-space-4);
+}
+
+.hint {
+  margin: var(--ps-space-3) 0;
+  text-align: center;
+}
+
+/* The deck to pick from: two rows a suit, so each card is wide enough for a thumb. */
+.deck {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 0 auto;
+  max-width: 344px;
+}
+
+.deck .card {
+  font-size: 15px;
+  gap: 2px;
+  height: 36px;
+  min-width: 0;
+  padding: 0;
+}
+
+.deck .card.starts { grid-column-start: 1; }
+
+.deck .card:nth-child(n + 14).top-row { margin-top: 5px; }
+
+.deck .card:not(:disabled):hover { background: #e6eef5; }
+
+.deck .card:disabled {
+  background: transparent;
+  border-color: var(--ps-line);
+  color: var(--ps-faint);
+  opacity: 1;
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+
+.tools {
+  display: flex;
+  gap: var(--ps-space-2);
+  justify-content: center;
+  margin-top: var(--ps-space-4);
+}
+
+/* ---------- what to throw ---------- */
+
+.advice { text-align: center; }
+
+.advice h2 {
+  align-items: center;
+  display: flex;
+  font-size: var(--ps-text-lg);
+  gap: var(--ps-space-2);
+  justify-content: center;
+  margin: 0 0 var(--ps-space-3);
+}
+
+.mini {
+  font-size: 16px;
+  gap: 1px;
+  height: 30px;
+  min-width: 36px;
+  padding: 0 5px;
+}
+
+.sums {
+  align-items: baseline;
+  display: flex;
+  gap: var(--ps-space-3);
+  justify-content: center;
+}
+
+.sums > span:not(.sign) { display: grid; }
+.sums small { color: var(--ps-muted); font-size: var(--ps-text-xs); order: 2; }
+.sums b { color: var(--ps-ink); font-size: 22px; font-variant-numeric: tabular-nums; }
+.sums .sign { color: var(--ps-muted); font-size: 18px; }
+
+.range { color: var(--ps-muted); font-size: var(--ps-text-sm); margin: var(--ps-space-3) 0 0; }
+
+/* The hand's score for each rank the cut could be */
+.cuts {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(13, 1fr);
+  list-style: none;
+  margin: 0 0 var(--ps-space-5);
+  padding: 0;
+}
+
+.cuts li {
+  background: color-mix(in srgb, var(--ps-piece-green) calc(var(--good) * 45%), var(--ps-surface-2));
+  border-radius: 4px;
+  color: var(--ps-ink);
+  display: grid;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 0;
+  text-align: center;
+}
+
+.cuts b { font-size: 11px; font-weight: var(--ps-weight-medium); }
+
+.choices {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.choice {
+  align-items: center;
+  border: 1px solid var(--ps-line);
+  border-radius: var(--ps-radius);
+  color: var(--ps-text);
+  display: grid;
+  font-size: var(--ps-text-sm);
+  font-variant-numeric: tabular-nums;
+  gap: var(--ps-space-2);
+  grid-template-columns: 1fr repeat(3, 52px);
+  padding: 5px var(--ps-space-3) 5px 6px;
+  text-align: right;
+  width: 100%;
+}
+
+.choice > :first-child { display: flex; gap: 4px; }
+.choice b { color: var(--ps-ink); }
+.choice:hover { border-color: var(--ps-line-strong); }
+.choice[aria-pressed="true"] { background: var(--ps-accent-soft); border-color: var(--ps-accent); }
+
+.choice.heads {
+  border-color: transparent;
+  color: var(--ps-muted);
+  font-size: var(--ps-text-xs);
+  padding-bottom: 0;
+}
+
+.more { display: flex; justify-content: center; margin-top: var(--ps-space-3); }
+
+/* ---------- counting ---------- */
+
+.total { font-size: 44px; font-weight: var(--ps-weight-bold); line-height: 1.1; margin: 0; }
+
+.parts {
+  list-style: none;
+  margin: var(--ps-space-4) 0 0;
+  padding: 0;
+}
+
+.parts li {
+  align-items: center;
+  border-top: 1px solid var(--ps-line);
+  display: flex;
+  gap: 4px;
+  padding: 6px 2px;
+}
+
+.parts .kind { flex: 1; }
+.parts .points { font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
+
+/* On a phone the deck makes way for the answer once the hand is full. Tapping a card brings it back. */
+@media (max-width: 959px) {
+  .is-full .deck { display: none; }
+}
