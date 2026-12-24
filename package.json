@@ -4,6 +4,7 @@
   "description": "Enter your cribbage cards and see which to throw to the crib, with the average score for every choice. It counts hands too.",
   "scripts": {
     "test": "node --test",
+    "stamp": "node tools/stamp.js",
     "throws": "node tools/throws.js"
   },
   "devDependencies": {

@@ -17,4 +17,4 @@ It leaves out pegging, the points you make while playing the cards out. It doesn
 
 [Playset](https://bracketdash.github.io/playset/) draws the page: its stylesheet, controls, the help window and the light / dark / system switch. Its utils plugin shuffles, saves your cards and moves around the deck with the arrow keys. It loads from jsDelivr, so the folder is just the page, `app.js` (the page's code), `cribbage.js` (counting, and what to throw) and `styles.css`. Open `index.html` straight from disk, or see it live.
 
-Tests: `npm install`, then `npm test`. `tests/cribbage.test.js` checks the count on known hands and on all 12,994,800 there are, and the averages against the long way of working them out.
+Tests: `npm install`, then `npm test`. `tests/cribbage.test.js` checks the count on known hands and on all 12,994,800 there are, and the averages against the long way of working them out. `tests/page.test.js` checks that `index.html` asks for the newest copy of each file. Run `npm run stamp` after changing one, so nobody's browser mixes the new page with an old file it had saved.
