@@ -237,7 +237,5 @@
 .parts .kind { flex: 1; }
 .parts .points { font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
 
-/* On a phone the deck makes way for the answer once the hand is full. Tapping a card brings it back. */
-@media (max-width: 959px) {
-  .is-full .deck { display: none; }
-}
+/* The deck makes way for the answer once the hand is full. Tapping a card brings it back. */
+.is-full .deck { display: none; }
